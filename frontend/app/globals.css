@@ -1,0 +1,265 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #e9edf1;
+  color: #4a5560;
+}
+
+.page {
+  max-width: 760px;
+  margin: 7vh auto 0;
+  padding: 0 24px 64px;
+}
+
+.title {
+  font-size: 2.4rem;
+  margin: 0;
+  text-align: center;
+  color: #2f3b45;
+}
+
+.subtitle {
+  color: #8a97a3;
+  margin: 8px 0 32px;
+  text-align: center;
+}
+
+/* ---- Ranking-mode tabs (category-card style) ---- */
+.rank-tabs {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.rank-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 22px 18px;
+  background: #fff;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(27, 43, 63, 0.08);
+  color: #7c8896;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.rank-tab .tab-icon {
+  width: 26px;
+  height: 26px;
+  color: #b3bcc7;
+  flex: none;
+}
+
+.rank-tab:hover {
+  box-shadow: 0 2px 8px rgba(27, 43, 63, 0.12);
+}
+
+.rank-tab.active {
+  background: #54a9ee;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(84, 169, 238, 0.4);
+}
+
+.rank-tab.active .tab-icon {
+  color: #fff;
+}
+
+/* ---- Search card (input + inline results) ---- */
+.search-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(27, 43, 63, 0.08);
+  padding: 6px 8px;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+}
+
+.search-input-row.with-results {
+  border-bottom: 1px solid #edf0f3;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1.4rem;
+  color: #4a5560;
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: #b3bcc7;
+}
+
+.search-icon-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #8a97a3;
+  padding: 4px;
+  display: flex;
+}
+
+.search-icon-btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ---- Suggestion dropdown (inline within the card) ---- */
+.dropdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 20px 22px;
+  border: none;
+  border-top: 1px solid #edf0f3;
+  background: transparent;
+  font-size: 1.15rem;
+  color: #6a7682;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdown li:first-child .dropdown-item {
+  border-top: none;
+}
+
+.dropdown-item:hover,
+.dropdown-item.active {
+  background: #fcf4d6;
+}
+
+.dropdown-text strong {
+  color: #2f3b45;
+  font-weight: 700;
+}
+
+.dropdown-count {
+  color: #b3bcc7;
+  font-size: 0.85rem;
+  margin-left: 16px;
+}
+
+/* ---- Messages ---- */
+.submitted {
+  margin-top: 18px;
+  color: #2f9e57;
+  font-weight: 600;
+  text-align: center;
+}
+
+.error {
+  margin-top: 18px;
+  color: #d9534f;
+  text-align: center;
+}
+
+/* ---- Spinner ---- */
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #e3e8ee;
+  border-top-color: #8a97a3;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Trending ---- */
+.trending {
+  margin-top: 30px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(27, 43, 63, 0.08);
+  padding: 20px 24px;
+}
+
+.trending-title {
+  font-size: 1.05rem;
+  margin: 0 0 14px;
+  color: #2f3b45;
+}
+
+.trending-empty {
+  color: #b3bcc7;
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.trending-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: rank;
+}
+
+.trending-list li {
+  counter-increment: rank;
+}
+
+.trending-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 6px;
+  border: none;
+  border-top: 1px solid #edf0f3;
+  background: transparent;
+  font-size: 1rem;
+  color: #5b6b7b;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trending-list li:first-child .trending-item {
+  border-top: none;
+}
+
+.trending-item::before {
+  content: counter(rank);
+  color: #b3bcc7;
+  font-size: 0.85rem;
+  width: 18px;
+  margin-right: 8px;
+}
+
+.trending-item span:first-of-type {
+  flex: 1;
+}
+
+.trending-item:hover {
+  color: #2f3b45;
+}
+
+.trending-count {
+  color: #b3bcc7;
+  font-size: 0.8rem;
+}
