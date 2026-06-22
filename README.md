@@ -132,3 +132,9 @@ frontend/   Next.js app (App Router; views/components/hooks/services/types)
 docker/     compose, Postgres schema, ORCAS loader, bench/benchmark.sh
 docs/       ARCHITECTURE · DESIGN_RATIONALE · API · PERFORMANCE · REPORT
 ```
+
+## Demo Video
+
+
+[mov](https://github.com/user-attachments/assets/2da55faf-8033-4b7c-8a75-1f08776d2b53)
+
